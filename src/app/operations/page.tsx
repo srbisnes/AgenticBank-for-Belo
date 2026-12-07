@@ -21,7 +21,20 @@ export default function OperationsPage() {
       setError(e instanceof Error ? e.message : "Error de conexión");
     } finally { setLoading(false); }
   },[]);
-  useEffect(()=>{ void refresh(); },[refresh]);
+  useEffect(() => {
+    let mounted = true;
+    fetch("/api/operations", { cache: "no-store" })
+      .then(async (response) => {
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "No se pudo cargar la operación");
+        if (mounted) setData(payload);
+      })
+      .catch((e: unknown) => {
+        if (mounted) setError(e instanceof Error ? e.message : "Error de conexión");
+      })
+      .finally(() => { if (mounted) setLoading(false); });
+    return () => { mounted = false; };
+  }, []);
 
   const matchedIds = useMemo(()=>new Set(data?.reconciliation.matchedPairs.flatMap((pair)=>pair.eventIds)||[]),[data]);
   const exceptionIds = useMemo(()=>new Set(data?.reconciliation.exceptions.flatMap((item)=>item.eventIds)||[]),[data]);
