@@ -8,6 +8,7 @@ export type EvidenceAnchor = {
 
 export function buildEvidenceMessage(input: EvidenceAnchor) {
   if (!/^[a-f0-9]{64}$/i.test(input.hash)) throw new Error("Invalid SHA-256 fingerprint");
+  if (!/^[a-z0-9._-]{1,32}$/i.test(input.schemaVersion)) throw new Error("Invalid schema version");
   const message = JSON.stringify({
     type: "belo-trustops.evidence.v1",
     algorithm: input.algorithm,
