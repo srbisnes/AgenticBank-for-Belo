@@ -17,7 +17,7 @@ Fuentes autorizadas → adapters → event store privado → conciliación/riesg
 Belo y Hedera aún no están conectados. Usar datos sintéticos hasta obtener permisos y sandbox. FALCON/FN-DSA permanece en laboratorio.
 
 ## Estado
-MVP de interfaz, agentes y evidencia local implementado. Google OAuth y Groq requieren credenciales. No se ejecutan pagos.
+MVP de interfaz, agentes y evidencia local implementado. Google OAuth y el proveedor generativo requieren credenciales. No se ejecutan pagos.
 
 ## Inicio
 Ver [Setup](docs/SETUP.md), [Quantum Lab](docs/QUANTUM_LAB.md), [Arquitectura](docs/TRUSTOPS_ARCHITECTURE.md), [Seguridad](docs/SECURITY_THREAT_MODEL.md) y [Roadmap](docs/TRUSTOPS_ROADMAP.md).
