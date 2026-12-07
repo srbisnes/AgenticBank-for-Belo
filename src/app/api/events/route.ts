@@ -15,6 +15,8 @@ export async function POST(request: NextRequest) {
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
     return NextResponse.json({ error: "Content-Type must be application/json." }, { status: 415 });
   }
+  const declaredLength = Number(request.headers.get("content-length") || "0");
+  if (declaredLength > 20000) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
   const raw = await request.text();
   if (raw.length > 20000) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
   const signature = request.headers.get("x-trustops-signature") || "";
@@ -28,16 +30,16 @@ export async function POST(request: NextRequest) {
     if (required.some((field) => body[field] === undefined || body[field] === null || body[field] === "")) {
       return NextResponse.json({ error: "Missing required event fields." }, { status: 400 });
     }
-    if (typeof body.eventId !== "string" || body.eventId.length > 128 ||
-        typeof body.source !== "string" || body.source.length > 64 ||
-        typeof body.rail !== "string" || body.rail.length > 32 ||
+    if (typeof body.eventId !== "string" || !/^[A-Za-z0-9._:-]{1,128}$/.test(body.eventId) ||
+        typeof body.source !== "string" || !/^[A-Za-z0-9._-]{1,64}$/.test(body.source) ||
+        typeof body.rail !== "string" || !/^[A-Za-z0-9._-]{1,32}$/.test(body.rail) ||
         (body.direction !== "debit" && body.direction !== "credit") ||
         typeof body.amount !== "number" || !Number.isFinite(body.amount) || body.amount <= 0 ||
         typeof body.currency !== "string" || !/^[A-Z]{3,8}$/.test(body.currency) ||
         !["settled","pending","failed"].includes(String(body.status)) ||
         typeof body.occurredAt !== "string" || Number.isNaN(Date.parse(body.occurredAt)) ||
-        (body.operationId !== undefined && (typeof body.operationId !== "string" || body.operationId.length > 128)) ||
-        (body.externalRef !== undefined && (typeof body.externalRef !== "string" || body.externalRef.length > 128))) {
+        (body.operationId !== undefined && (typeof body.operationId !== "string" || !/^[A-Za-z0-9._:-]{1,128}$/.test(body.operationId))) ||
+        (body.externalRef !== undefined && (typeof body.externalRef !== "string" || !/^[A-Za-z0-9._:-]{1,128}$/.test(body.externalRef)))) {
       return NextResponse.json({ error: "Invalid event schema." }, { status: 422 });
     }
 
