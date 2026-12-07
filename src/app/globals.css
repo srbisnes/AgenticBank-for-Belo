@@ -251,3 +251,13 @@ button { cursor: pointer; }
 .anchor-error { color:#ff9c9c; font-size:9px; margin:10px 0 0; }
 .anchor-success { display:flex; flex-direction:column; gap:5px; border:1px solid rgba(99,230,190,.2); background:rgba(99,230,190,.05); border-radius:8px; padding:12px; margin-top:12px; }
 .anchor-success strong { color:var(--mint); font-size:10px; }.anchor-success small { color:var(--muted); font-size:8px; overflow-wrap:anywhere; }.anchor-success a { color:var(--blue); font-size:9px; }
+
+.quantum-hero { display:flex; align-items:center; justify-content:space-between; gap:30px; min-height:230px; padding:30px 34px; background:radial-gradient(ellipse at 80% 45%,rgba(183,160,255,.16),transparent 36%),linear-gradient(120deg,#111f31,#171b32); border-color:rgba(183,160,255,.18); }
+.quantum-hero h2 { font-size:30px; line-height:1.1; letter-spacing:-.05em; margin:14px 0 10px; }.quantum-hero h2 em { color:var(--violet); font-style:normal; }
+.quantum-hero p { max-width:650px; color:#9aabbd; font-size:10px; line-height:1.7; }.quantum-hero a { display:inline-block; color:var(--violet); font-size:9px; margin-top:7px; }
+.quantum-emblem { width:110px; height:110px; flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid rgba(183,160,255,.35); border-radius:30px; background:linear-gradient(145deg,rgba(183,160,255,.15),rgba(15,24,42,.9)); box-shadow:0 0 55px rgba(183,160,255,.1); transform:rotate(45deg); }
+.quantum-emblem span,.quantum-emblem small { transform:rotate(-45deg); }.quantum-emblem span { color:var(--violet); font-size:33px; font-weight:700; }.quantum-emblem small { text-align:center; font-size:7px; letter-spacing:.15em; color:#9b91bd; }
+.quantum-standards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }.quantum-standards article h3 { font-size:13px; margin:13px 0 7px; }.quantum-standards article p { color:var(--muted); font-size:9px; line-height:1.6; margin:0; }
+.quantum-state { display:inline-block; border-radius:20px; padding:5px 7px; font-size:7px; letter-spacing:.1em; }.quantum-state.approved { color:var(--mint); background:rgba(99,230,190,.08); }.quantum-state.pending { color:var(--amber); background:rgba(244,189,104,.09); }
+.quantum-workstreams { display:grid; gap:10px; }.quantum-workstreams .objective-card { min-height:90px; }
+@media(max-width:620px) { .quantum-hero { padding:22px; }.quantum-hero h2 { font-size:25px; }.quantum-emblem { width:75px; height:75px; border-radius:20px; }.quantum-emblem span { font-size:24px; }.quantum-standards { grid-template-columns:1fr; } }
