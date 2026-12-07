@@ -1,71 +1,9 @@
-import { initialGoals } from "@/lib/mock-data";
-
+const milestones = [
+  { phase: "01", title: "Event intelligence", description: "Modelo canónico, validación de webhooks, idempotencia y normalización.", progress: 100, state: "SPEC READY" },
+  { phase: "02", title: "Reconciliation engine", description: "Matching determinista, excepciones, métricas de precisión y revisión humana.", progress: 55, state: "IN DESIGN" },
+  { phase: "03", title: "Verifiable evidence", description: "SHA-256, manifiestos de prueba, verificador y Hedera Testnet adapter.", progress: 35, state: "IN DESIGN" },
+  { phase: "04", title: "AI specialist network", description: "Cinco agentes especializados con proveedor IA configurable y fallback local.", progress: 75, state: "PROTOTYPE" },
+];
 export default function GoalsPage() {
-  return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <header>
-        <p className="text-xs uppercase tracking-widest text-[var(--muted)]">
-          Goal Engine
-        </p>
-        <h1 className="font-[family-name:var(--font-sora)] text-2xl font-semibold">
-          Metas
-        </h1>
-        <p className="text-sm text-[var(--muted)]">
-          El usuario define la meta; los agentes proponen el plan multi-paso.
-        </p>
-      </header>
-
-      <div className="space-y-4">
-        {initialGoals.map((g) => {
-          const pct = Math.min(
-            100,
-            Math.round((g.currentAmount / g.targetAmount) * 100)
-          );
-          return (
-            <article
-              key={g.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <h2 className="font-[family-name:var(--font-sora)] text-lg font-semibold">
-                    {g.title}
-                  </h2>
-                  <p className="text-sm text-[var(--muted)]">
-                    Agente {g.agent} · deadline {g.deadline}
-                  </p>
-                </div>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-xs ${
-                    g.status === "completed"
-                      ? "bg-emerald-500/20 text-emerald-300"
-                      : g.status === "paused"
-                        ? "bg-amber-500/20 text-amber-300"
-                        : "bg-[var(--primary)]/20 text-[var(--primary)]"
-                  }`}
-                >
-                  {g.status}
-                </span>
-              </div>
-              <p className="mt-3 text-sm">
-                <span className="text-[var(--primary)]">
-                  {g.currency} {g.currentAmount.toLocaleString("es-AR")}
-                </span>
-                <span className="text-[var(--muted)]">
-                  {" "}
-                  / {g.targetAmount.toLocaleString("es-AR")}
-                </span>
-              </p>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-                <div
-                  className="h-full rounded-full bg-[var(--primary)]"
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  );
+  return <div className="page-stack"><div className="page-intro"><div><span className="section-overline">DELIVERY CONTROL</span><h1>Product objectives</h1><p>Hitos de construcción y validación de BELO TRUSTOPS. Porcentajes orientativos de planificación, no métricas de producción.</p></div><span className="network-count"><i/> 120-DAY PLAN</span></div><div className="objective-list">{milestones.map(m=><article className="panel objective-card" key={m.phase}><div className="objective-number">{m.phase}</div><div className="objective-main"><div className="objective-heading"><h3>{m.title}</h3><span>{m.state}</span></div><p>{m.description}</p><div className="objective-track"><i style={{width:m.progress+"%"}}/></div><small>{m.progress}% planning progress</small></div></article>)}</div><div className="demo-banner"><span>ⓘ</span><p><strong>Delivery transparency.</strong> La integración productiva depende de sandbox, documentación y autorización formal de Belo. No se declaran conexiones que todavía no existen.</p></div></div>;
 }
