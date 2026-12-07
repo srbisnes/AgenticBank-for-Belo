@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const groups = [
   { title: "WORKSPACE", links: [
     { href: "/", label: "Overview", icon: "◫" },
-    { href: "/copilot", label: "AI Copilot", icon: "✳" },
+    { href: "/copilot", label: "AI Copilot", icon: "✳" },\n    { href: "/operations", label: "Reconciliation", icon: "⇄" },
     { href: "/agents", label: "Agent Network", icon: "⬡", badge: "5" },
   ]},
   { title: "INTELLIGENCE", links: [
