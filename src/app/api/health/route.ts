@@ -8,10 +8,11 @@ export async function GET() {
     product: "BELO TRUSTOPS",
     agents: agentProfiles.length,
     googleAuthConfigured: isGoogleAuthConfigured(),
-    aiProviderConfigured: Boolean(process.env.GROQ_API_KEY),
+    aiProviderConfigured: Boolean(process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY),
+    hederaConfigured: Boolean(process.env.HEDERA_ACCOUNT_ID && process.env.HEDERA_PRIVATE_KEY && process.env.HEDERA_TOPIC_ID && process.env.HEDERA_NETWORK === "testnet"),
     integrations: {
       belo: "not-connected",
-      hedera: "not-connected",
+      hedera: process.env.HEDERA_NETWORK === "testnet" && process.env.HEDERA_TOPIC_ID ? "testnet-configured" : "not-connected",
       fnDsaLab: "research-only",
     },
     timestamp: new Date().toISOString(),
