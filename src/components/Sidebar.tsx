@@ -13,6 +13,7 @@ const groups = [
   { title: "INTELLIGENCE", links: [
     { href: "/goals", label: "Objectives", icon: "◎" },
     { href: "/audit", label: "Evidence Ledger", icon: "⌁" },
+    { href: "/quantum-lab", label: "Quantum Lab", icon: "◌" },
   ]},
   { title: "RESOURCES", links: [
     { href: "/pitch", label: "Business case", icon: "↗" },
