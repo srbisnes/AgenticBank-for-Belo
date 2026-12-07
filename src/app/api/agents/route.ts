@@ -35,8 +35,9 @@ export async function GET() {
   return NextResponse.json({
     service: "BELO TRUSTOPS Agent Network",
     agents: 5,
-    providerConfigured: Boolean(process.env.GROQ_API_KEY),
-    mode: process.env.GROQ_API_KEY ? "ai-provider" : "local-knowledge",
+    providerConfigured: Boolean(process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY),
+    provider: process.env.GROQ_API_KEY ? "groq" : process.env.GEMINI_API_KEY ? "gemini" : "local-knowledge",
+    mode: process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY ? "ai-provider" : "local-knowledge",
   }, { headers: { "Cache-Control": "no-store" } });
 }
 
@@ -99,6 +100,49 @@ export async function POST(request: NextRequest) {
         }
       } catch {
         // Safe local knowledge fallback; never return provider secrets or raw errors.
+      }
+    }
+
+    const geminiKey = process.env.GEMINI_API_KEY;
+    if (geminiKey) {
+      try {
+        const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+        const contents = [
+          ...history,
+          { role: "user", content: message },
+        ].map((item) => ({
+          role: item.role === "assistant" ? "model" : "user",
+          parts: [{ text: item.content }],
+        }));
+        const response = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(geminiKey),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: buildAgentSystemPrompt(agent.id) }] },
+              contents,
+              generationConfig: { temperature: 0.35, maxOutputTokens: 750 },
+            }),
+            cache: "no-store",
+            signal: AbortSignal.timeout(22000),
+          }
+        );
+        if (response.ok) {
+          const data = await response.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+          const content = data.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
+          if (content) {
+            return NextResponse.json({
+              agent: { id: agent.id, name: agent.name },
+              content,
+              mode: "ai",
+              provider: "gemini",
+              timestamp: new Date().toISOString(),
+            }, { headers: { "Cache-Control": "no-store" } });
+          }
+        }
+      } catch {
+        // Fall through to the local knowledge base.
       }
     }
 
