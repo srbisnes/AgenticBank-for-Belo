@@ -1,32 +1,21 @@
-# Valor para el usuario
+# Valor para equipos de operaciones financieras
 
-AgenticBank es un prototipo. Los ejemplos usan datos simulados.
+BELO TRUSTOPS está diseñado para equipos de operaciones, conciliación, riesgo y auditoría. El prototipo usa datos sintéticos.
 
-## Por perfil
+## Casos de uso
+- Encontrar eventos duplicados y referencias inconsistentes.
+- Conciliar operaciones entre fuentes y rieles.
+- Priorizar diferencias de importe, moneda, estado o dirección.
+- Consultar agentes especialistas sobre la arquitectura y los controles.
+- Generar huellas SHA-256 y verificar la integridad local de un evento.
+- Mantener una cola de excepciones para revisión humana.
 
-| Perfil | Qué resuelve el prototipo |
-|--------|---------------------------|
-| Freelancer / remoto | Aparta 20% de impuestos y 20% de ahorro al cobrar y dolariza según su regla. |
-| Nómada digital | Cobertura FX, topes de gasto, PIX en Brasil. |
-| Familia | Remesas programadas y presupuesto protegido de la inflación. |
-| Creador | Pronóstico de caja y fondo de emergencia. |
-| Pyme / agencia | Proyección de 30 a 90 días y pago por lotes a contratistas. |
+## Principios
+- Los agentes recomiendan y explican; no mueven ni bloquean fondos.
+- Los datos personales y documentos permanecen fuera de blockchain.
+- Los eventos externos se autentican mediante firma HMAC.
+- La evidencia local no se presenta como anclaje Hedera.
+- Los datos demo se identifican como sintéticos.
 
-## Transversal
-
-- Menos tareas manuales: metas y reglas en lugar de operaciones una por una.
-- Protección ante inflación y devaluación mediante reglas (ej. escudo ARS → USDT).
-- Transparencia: cada decisión genera un recibo SHA-256 verificable.
-- Control total: el usuario aprueba, limita autonomía y puede activar el killswitch.
-
-## Ejemplo concreto (simulado)
-
-Cobro de USD 2.500 con regla 20/20/60:
-
-| Riel | Monto |
-|------|-------|
-| BELO_VAULT_SWEEP (ahorro) | 500 |
-| BELO_TAX_ISOLATION_ESCROW (impuestos) | 500 |
-| AVAILABLE_BALANCE | 1.500 |
-
-El Risk Engine evalúa (puntaje simulado), se aplica 2FA si el umbral lo requiere, se genera el recibo de auditoría y se actualiza el ADF.
+## Beneficio esperado
+Reducir fricción en investigación operativa y mejorar la trazabilidad. El impacto debe medirse en un piloto real, no inferirse de los datos de ejemplo.
