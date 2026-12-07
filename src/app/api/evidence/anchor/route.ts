@@ -12,7 +12,10 @@ export async function POST(request: NextRequest) {
   if (!user) return NextResponse.json({ error: "Google sign-in required." }, { status: 401 });
 
   const admins = (process.env.TRUSTOPS_ADMIN_EMAILS || "").split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
-  if (admins.length && !admins.includes(user.email.toLowerCase())) {
+  if (!admins.length) {
+    return NextResponse.json({ error: "Configure TRUSTOPS_ADMIN_EMAILS before enabling evidence anchoring." }, { status: 503 });
+  }
+  if (!admins.includes(user.email.toLowerCase())) {
     return NextResponse.json({ error: "Your account is not authorized to anchor evidence." }, { status: 403 });
   }
 
