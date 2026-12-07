@@ -1,25 +1,26 @@
-# Valor para Belo
+# Valor potencial para Belo
 
-AgenticBank es un **prototipo independiente**. No existe alianza ni acuerdo con Belo. Lo siguiente describe por qué una colaboración (piloto técnico en sandbox, revenue share, co-marketing) podría ser útil para Belo, según el diseño del prototipo.
+BELO TRUSTOPS es una propuesta independiente, no un producto oficial ni una alianza existente.
 
-## Beneficios potenciales
+## Oportunidad de negocio
+| Área | Valor que se busca validar |
+|---|---|
+| Operaciones | Menos tiempo para investigar excepciones entre rieles |
+| Conciliación | Matching reproducible y explicación de discrepancias |
+| Auditoría | Evidencia con hash verificable y trazabilidad |
+| Riesgo | Priorización de anomalías con revisión humana |
+| Integraciones | Contratos de eventos desacoplados para nuevas fuentes |
+| Innovación | Laboratorio de crypto-agility y agentes de IA |
 
-| Beneficio | Descripción |
-|-----------|-------------|
-| Más transacciones por usuario | Sin costo de adquisición extra: los agentes ejecutan acciones recurrentes aprobadas (ahorro, FX, pagos). |
-| Mayor retención y uso diario | Enfoque en metas (no solo acceso a saldo) genera interacciones continuas. |
-| Más volumen en rieles | Ahorro, FX, PIX y otros rieles locales reciben más flujo automatizado. |
-| Mayor saldo en stablecoins | Reglas de dolarización y barridos a USDT/USDT-like aumentan balances estables. |
-| Nuevo segmento B2B | Treasury Agent para pymes, agencias y equipos remotos. |
-| Confianza y compliance | Auditoría SHA-256, panel de permisos, matrices de compliance por jurisdicción (diseño; requiere revisión legal). |
-| Canal de integración vía API | Capa desacoplada que se integra con la infraestructura existente de Belo. |
-| Métrica propia de adopción de IA | ADF (Autonomous Decision Factor) como indicador de uso de agentes. |
-| Diferenciación | Posicionamiento como banco agéntico: “From Digital Banking to Agentic Banking.” |
+## Cómo medirlo
+Antes/después en un piloto: tiempo medio de resolución, coste por 1.000 eventos, tasa de matching, falsos positivos, excepciones reabiertas y tiempo de auditoría.
 
-## Formas de colaboración posibles
+No se afirma ahorro, retención, aumento de volumen ni reducción de fraude hasta medirlo con datos autorizados.
 
-- Piloto técnico en sandbox.
-- Revenue share.
-- Co-marketing.
+## Colaboración posible
+1. Taller de discovery con operaciones, seguridad y producto.
+2. Dataset anonimizado y sandbox autorizado.
+3. Piloto de alcance acotado.
+4. Evaluación de resultados y decisión de escalado.
 
-Cualquier acuerdo requeriría definición formal y revisión legal. Este documento no implica compromiso de ninguna de las partes.
+No existe compromiso de Belo ni se presupone acceso a APIs privadas.
