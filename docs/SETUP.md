@@ -31,15 +31,36 @@ Configure the production and local origins in the OAuth consent configuration. N
 The app uses Authorization Code + PKCE, state validation, Google ID-token verification, email_verified validation, nonce validation and an HttpOnly session cookie.
 
 ## Generative AI
-Set one of these server-side keys in Vercel Production, Preview and Development to enable the hosted specialist LLM:\n- `GROQ_API_KEY` and optional `GROQ_MODEL`.\n- `GEMINI_API_KEY` and optional `GEMINI_MODEL` (default `gemini-2.5-flash`).
+Set one of these server-side keys in Vercel Production, Preview and Development to enable the hosted specialist LLM:
+- `GROQ_API_KEY` and optional `GROQ_MODEL`.
+- `GEMINI_API_KEY` and optional `GEMINI_MODEL` (default `gemini-2.5-flash`).
 
 Without a provider key, five specialists use the built-in domain knowledge engine. This is an offline fallback, not a generative model. Conversations remain in browser memory and are not persisted.
 
 ## Demo access
 `DEMO_MODE=true` allows synthetic demo access while Google OAuth is not configured. Once OAuth is configured, agent API calls require a valid Google session. Set `DEMO_MODE=false` to disable public demo access.
 
-## Persistent event store and signed ingestion\nA dedicated Supabase project is required for durable event ingestion. Do not reuse an unrelated or paused project without an explicit decision. Apply [supabase/schema.sql](../supabase/schema.sql) in the Supabase SQL Editor. Enable the Data API for the `public` schema and ensure only the server-side `service_role` can access these tables; the schema revokes `anon` and `authenticated` privileges and enables RLS.\n\nSet these server-side Vercel variables after provisioning the database:\n- `SUPABASE_URL`\n- `SUPABASE_SERVICE_ROLE_KEY` (or the Supabase secret key; never expose it as `NEXT_PUBLIC_*`)\n- `EVENT_INGESTION_SECRET` (high-entropy signing secret)\n\nSend events to `POST /api/events` with `x-trustops-signature: sha256=<hex>`, where the hex value is HMAC-SHA256 of the exact raw request body using `EVENT_INGESTION_SECRET`. The `eventId` is the idempotency key. The endpoint rejects unsigned, malformed, oversized or duplicate events.\n\nWithout Supabase credentials, `GET /api/operations` serves clearly labeled synthetic fixtures and ingestion stays disabled.\n\n## Hedera Consensus Service (Testnet)\nThe optional anchor route uses the official Hiero JavaScript SDK and publishes only a SHA-256 fingerprint plus a schema version. It never sends raw events, amounts, account identifiers or PII.\n\nConfigure these server-side variables: `HEDERA_NETWORK=testnet`, `HEDERA_ACCOUNT_ID`, `HEDERA_PRIVATE_KEY`, and `HEDERA_TOPIC_ID`. The topic must already exist and accept messages from the configured operator. Configure `TRUSTOPS_ADMIN_EMAILS` with a comma-separated allowlist of verified Google accounts. Google OAuth must be active before the route accepts anchor requests. Use a funded Hedera Testnet account only; do not place mainnet keys in the demo.\n\nThe Evidence Ledger button remains disabled until OAuth and Hedera Testnet settings are present.\n\n## Belo / Hedera
-Do not add private API credentials until Belo provides approved sandbox access, documentation and written authorization. Hedera Testnet anchoring is a separate milestone. The current evidence endpoint creates a local SHA-256 proof and reports `not-anchored`.
+## Persistent event store and signed ingestion
+A dedicated Supabase project is required for durable event ingestion. Do not reuse an unrelated or paused project without an explicit decision. Apply [supabase/schema.sql](../supabase/schema.sql) in the Supabase SQL Editor. Enable the Data API for the `public` schema and ensure only the server-side `service_role` can access these tables; the schema revokes `anon` and `authenticated` privileges and enables RLS.
+
+Set these server-side Vercel variables after provisioning the database:
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY` (or the Supabase secret key; never expose it as `NEXT_PUBLIC_*`)
+- `EVENT_INGESTION_SECRET` (high-entropy signing secret)
+
+Send events to `POST /api/events` with `x-trustops-signature: sha256=<hex>`, where the hex value is HMAC-SHA256 of the exact raw request body using `EVENT_INGESTION_SECRET`. The `eventId` is the idempotency key. The endpoint rejects unsigned, malformed, oversized or duplicate events.
+
+Without Supabase credentials, `GET /api/operations` serves clearly labeled synthetic fixtures and ingestion stays disabled.
+
+## Hedera Consensus Service (Testnet)
+The optional anchor route uses the official Hiero JavaScript SDK and publishes only a SHA-256 fingerprint plus a schema version. It never sends raw events, amounts, account identifiers or PII.
+
+Configure these server-side variables: `HEDERA_NETWORK=testnet`, `HEDERA_ACCOUNT_ID`, `HEDERA_PRIVATE_KEY`, and `HEDERA_TOPIC_ID`. The topic must already exist and accept messages from the configured operator. Configure `TRUSTOPS_ADMIN_EMAILS` with a comma-separated allowlist of verified Google accounts. Google OAuth must be active before the route accepts anchor requests. Use a funded Hedera Testnet account only; do not place mainnet keys in the demo.
+
+The Evidence Ledger button remains disabled until OAuth and Hedera Testnet settings are present.
+
+## Belo / Hedera
+Do not add private API credentials until Belo provides approved sandbox access, documentation and written authorization. The optional anchor route submits only the SHA-256 fingerprint to Hedera Testnet when the operator, topic and verified Google admin credentials are configured. Without them, evidence remains local and explicitly unanchored.
 
 ## Quality gates
 ```bash
