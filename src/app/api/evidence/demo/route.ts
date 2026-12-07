@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { AuditTrail, sha256Sync } from "@/lib/audit";
+import { canonicalizeJson } from "@/lib/canonical-json";
 
 export const runtime = "nodejs";
 
@@ -15,7 +16,7 @@ export async function POST() {
     currency: "USD",
     pii: false,
   };
-  const canonical = JSON.stringify(sampleEvent);
+  const canonical = canonicalizeJson(sampleEvent);
   const proofHash = sha256Sync(canonical);
   const trail = new AuditTrail();
   trail.record("EvidenceService", "Canonical event serialized");
@@ -23,7 +24,7 @@ export async function POST() {
   trail.record("Verifier", "Local hash-chain integrity check: " + String(trail.verify()));
   return NextResponse.json({
     event: sampleEvent,
-    proof: { algorithm: "SHA-256", hash: proofHash, canonicalization: "JSON.stringify / demo schema v1" },
+    proof: { algorithm: "SHA-256", hash: proofHash, canonicalization: "sorted-key canonical JSON / demo schema v1" },
     audit: trail.all(),
     verified: trail.verify(),
     anchoring: "not-anchored",
