@@ -1,14 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createHash } from "node:crypto";
+import { verifyEventSignature } from "@/lib/event-signature";
 
 export const runtime = "nodejs";
-
-function validSignature(raw: string, signature: string, secret: string) {
-  const expected = "sha256=" + createHmac("sha256", secret).update(raw).digest("hex");
-  const left = Buffer.from(expected);
-  const right = Buffer.from(signature);
-  return left.length === right.length && timingSafeEqual(left, right);
-}
 
 export async function POST(request: NextRequest) {
   const secret = process.env.EVENT_INGESTION_SECRET;
@@ -21,7 +15,7 @@ export async function POST(request: NextRequest) {
   const raw = await request.text();
   if (raw.length > 20000) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
   const signature = request.headers.get("x-trustops-signature") || "";
-  if (!validSignature(raw, signature, secret)) {
+  if (!verifyEventSignature(raw, signature, secret)) {
     return NextResponse.json({ error: "Invalid event signature." }, { status: 401 });
   }
 
@@ -38,7 +32,9 @@ export async function POST(request: NextRequest) {
         typeof body.amount !== "number" || !Number.isFinite(body.amount) || body.amount <= 0 ||
         typeof body.currency !== "string" || !/^[A-Z]{3,8}$/.test(body.currency) ||
         !["settled","pending","failed"].includes(String(body.status)) ||
-        typeof body.occurredAt !== "string" || Number.isNaN(Date.parse(body.occurredAt))) {
+        typeof body.occurredAt !== "string" || Number.isNaN(Date.parse(body.occurredAt)) ||
+        (body.operationId !== undefined && (typeof body.operationId !== "string" || body.operationId.length > 128)) ||
+        (body.externalRef !== undefined && (typeof body.externalRef !== "string" || body.externalRef.length > 128))) {
       return NextResponse.json({ error: "Invalid event schema." }, { status: 422 });
     }
 
