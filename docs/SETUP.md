@@ -18,7 +18,7 @@ Create an OAuth 2.0 Client ID of type Web application in Google Cloud Console.
 
 Authorized redirect URIs:
 - Local: `http://localhost:3000/api/auth/google/callback`
-- Production: `https://agentic-bank-for-belo.vercel.app/api/auth/google/callback`
+- Production: `https://agentic-bank-for-belo-srbisnes-projects.vercel.app/api/auth/google/callback`
 
 Set server-side variables in Vercel:
 - `GOOGLE_CLIENT_ID`
