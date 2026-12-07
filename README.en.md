@@ -1,34 +1,32 @@
 # BELO TRUSTOPS
-**Intelligent Financial Operations & Verifiable Evidence Layer**
+**Intelligent financial operations and verifiable evidence**
 
-Independent proposal for Belo. Not an official Belo product or partnership. No private API access, custody, or real-money movement.
+Independent proposal for Belo. Not an official product or partnership. No private API access, custody or real-money movement.
 
 ## MVP
-- Secure event/webhook ingestion: signature verification, idempotency, schema validation and normalization.
-- Reconciliation: cross-rail event matching, duplicate detection and exception queues.
-- Assistive AI: explainable classification and prioritization; human approval for sensitive decisions.
-- Evidence: canonical SHA-256 hashes and optional Hedera Consensus Service anchoring. Never publish PII.
-- Crypto-agility lab: experimental FN-DSA/FALCON evaluation; not a production signing dependency.
+- Secure authorized API/webhook ingestion: signatures, idempotency and validation.
+- Cross-rail reconciliation, duplicate detection and exception queues.
+- Explainable assistive AI; never moves or blocks funds.
+- SHA-256 evidence with optional Hedera HCS anchoring. No PII on-chain.
+- Experimental FN-DSA/FALCON lab; not production signing.
 
 ## Architecture
-Authorized source/API → adapters → private event store → reconciliation/risk engine → evidence service → Hedera HCS → independent verifier and dashboard.
+Authorized sources → adapters → private event store → reconciliation/risk → evidence → Hedera HCS → verifier/dashboard.
 
-Use synthetic data until Belo grants sandbox access and credentials. Does not replace Belo's core, KYC/AML, or operational controls.
+Use synthetic data until Belo grants sandbox access and credentials. Does not replace KYC/AML or internal controls.
 
 ## Honest status
-This repository contains an earlier AgenticBank prototype with mock data and a simulated execution endpoint. It is not the TrustOps integration described above. Migration, tests and deployment validation remain pending.
+The repository still contains the earlier AgenticBank mock-data prototype and simulated endpoint. It is not a completed TrustOps integration. Migration, tests and deployment validation remain pending.
 
-## Delivery plan
-- Days 1–30: contracts, synthetic data, threat model and reconciliation tests.
-- Days 31–60: event API, private store and operations dashboard.
-- Days 61–90: Hedera Testnet anchoring and independent verification.
-- Days 91–120: authorized sandbox pilot, legal review and independent penetration test.
+## 120-day plan
+- Days 1–30: contracts, synthetic data, threat model and tests.
+- Days 31–60: ingestion, private store, matching and dashboard.
+- Days 61–90: Hedera Testnet and independent verifier.
+- Days 91–120: authorized sandbox pilot, legal review and pentest.
 
-Success metrics: reconciliation precision, false positives, exception resolution time, evidence coverage, verification time, availability and cost per 1,000 events. Set targets only after measuring a baseline.
+Metrics: matching precision, false positives, resolution time, verifiable evidence, latency, availability and cost per 1,000 events. Set targets after baseline measurement.
 
-## Documents
-- [Technical architecture](docs/TRUSTOPS_ARCHITECTURE.md)
-- [Security threat model](docs/SECURITY_THREAT_MODEL.md)
-- [Roadmap and metrics](docs/TRUSTOPS_ROADMAP.md)
+## Docs
+[Architecture](docs/TRUSTOPS_ARCHITECTURE.md) · [Security](docs/SECURITY_THREAT_MODEL.md) · [Roadmap](docs/TRUSTOPS_ROADMAP.md)
 
 **Proposed by ElCryptoBoy.**
