@@ -1,103 +1,43 @@
-# AgenticBank for Belo — Investor Brief
+# BELO TRUSTOPS — Executive Brief
 
-## 1. Notice
+## Notice
+Independent proposal. Not an official Belo product; no partnership exists. The environment uses synthetic data and does not move funds.
 
-**Independent prototype.** Not an official Belo product. No partnership or agreement with Belo exists. No real money is moved. Belo APIs are simulated.
+## Thesis
+An operational intelligence layer that connects authorized financial-rail events, reconciles operations, prioritizes exceptions and creates cryptographically verifiable evidence.
 
-All projections and planning figures are **planning hypotheses, not results**.
+## Problem
+Multi-rail flows produce duplicate events, inconsistent references, amount/currency mismatches and fragmented traces. Manual review makes it hard to reconstruct events and demonstrate integrity.
 
-## 2. Summary
+## Product
+- Event intelligence: normalization, validation, idempotency and correlation.
+- Reconciliation engine: deterministic matching and exception classification.
+- AI specialist network: operations, evidence, risk, cryptography and architecture agents.
+- Evidence ledger: canonicalization and SHA-256; Hedera HCS anchoring is a later integration.
+- Security by design: Google OAuth, HMAC ingestion, human review and private data storage.
 
-First agentic banking platform for Latin America, powered by AI and integrated with Belo’s financial infrastructure. Users do not manage transactions: they define goals; AI agents execute.
+## Implemented
+- Interactive dashboard with synthetic KPIs and navigation.
+- Five specialist profiles with local knowledge and optional Groq/Gemini providers.
+- Google OAuth flow with PKCE, ID-token verification and session cookie; Client ID/Secret required.
+- Deterministic reconciliation engine with fixture tests.
+- Reconciliation console and exception queue.
+- Signed ingestion API prepared for a Supabase event store.
+- Local SHA-256 verification. No Hedera anchoring yet.
 
-**Tagline:** From Digital Banking to Agentic Banking.
+## Architecture
+Authorized adapters → private event store → reconciliation/risk → evidence → Hedera HCS → verifier and dashboard. HCS stores minimal fingerprints only, never PII or documents.
 
-## 3. Problem
+## Pilot
+Start with an anonymized dataset and authorized sandbox. Measure matching precision/recall, false positives, exceptions per 1,000 events, resolution time, evidence integrity, latency and operating cost.
 
-LatAm users face multiple currencies, inflation, international payments, manual financial management, complex treasury operations and fragmented tools. Current banking apps provide access; AgenticBank proposes autonomous execution.
+## Business model to validate
+Paid pilot or co-development, followed by B2B SaaS/API pricing based on event volume, environments and enterprise modules. No token or custody.
 
-## 4. Solution and product
+## Roadmap
+Days 0–30: dataset and contracts. 31–60: event store and reconciliation. 61–90: Hedera Testnet and verifier. 91–120: sandbox pilot, penetration test and business case. Depends on access and approvals from Belo.
 
-Multi-agent financial operating system that analyses financial behaviour, understands goals, creates strategies, recommends actions and executes approved operations through Belo APIs (simulated in the prototype).
+## Risks
+Data access, privacy, false positives, webhook security, AI-provider dependency and post-quantum standards maturity. Mitigate with minimization, HMAC, RBAC, human review, crypto-agility and independent audit.
 
-**What exists today (prototype in Google AI Studio):**
-
-- Multi-currency executive dashboard (USD, USDT, BRL/PIX, ARS/CVU, MXN/SPEI, COP).
-- Financial Copilot with Gemini.
-- Goal Engine, Rules Engine, multi-agent orchestrator (Freelancer, Travel, Family, Treasury, Investment).
-- SHA-256 audit, simulated Risk Engine, killswitch, simulated API console.
-- ADF meter and projection simulator.
-
-**What is missing:** real Belo integration, real-money execution, legal review and operational compliance, users and revenue.
-
-## 5. Why now and why LatAm
-
-Section omitted: no unverified market figures are included.
-
-## 6. Target users
-
-- **Individuals:** freelancers, remote workers, creators, digital nomads.
-- **Businesses:** SMEs, agencies, startups, exporting companies.
-
-## 7. Differentiation
-
-- Goal instead of transaction.
-- Autonomous execution with user control (limits, 2FA, killswitch).
-- Verifiable audit (SHA-256).
-
-## 8. Business model (hypothesis)
-
-| Plan | Price (to validate) | Includes |
-|------|---------------------|----------|
-| Free | USD 0 | Copilot, dashboard, 1 goal, 2 rules |
-| Pro | ~USD 5–9/mo | Unlimited goals/rules, 3 agents, full audit |
-| Business | from ~USD 29/mo per team | Treasury Agent, multi-user, API, support |
-
-Possible collaboration with Belo: technical sandbox pilot, revenue share, co-marketing (no current agreement).
-
-## 9. Projections (planning hypotheses)
-
-| Scenario | Users | GPV | ARR |
-|----------|-------|-----|-----|
-| Conservative | 400,000 | USD 2B | USD 12M |
-| Base | 1M | USD 5B | USD 30M |
-| Optimistic | 2M | USD 10B | USD 60M |
-
-Assumptions not detailed beyond the original spec table. These are hypotheses, not results.
-
-## 10. Traction
-
-Functional prototype built in Google AI Studio. No users or revenue yet.
-
-## 11. Roadmap and 18-month milestones
-
-| Period | Focus | Signal |
-|--------|-------|--------|
-| M1–3 | Demo, pitch, hackathons | 50 user conversations; 1 contact with Belo team |
-| M4–6 | Non-dilutive funding | 5+ grant/hackathon applications; ≥1 award/funding |
-| M7–9 | Sandbox + waitlist | 300 on waitlist |
-| M10–12 | Closed beta 100–500 users | ADF ≥ 20%; 30-day retention measured |
-| M13–18 | Subscription & B2B | 5–10 paying companies; ADF ≥ 25% |
-
-## 12. Use of funds (model)
-
-50% product & engineering · 20% security & compliance · 15% infrastructure & AI · 15% acquisition & partners.
-
-**What is sought:** non-dilutive funding, technical pilot with Belo, mentors/accelerators.
-
-## 13. Risks and mitigations
-
-| Risk | Mitigation |
-|------|------------|
-| Regulatory | Operate within Belo’s regulated infrastructure + legal advice |
-| Trust | Autonomy limits, 2FA, audit, killswitch |
-| Belo dependency | Decoupled integration layer |
-| AI errors | Execution only within approved rules |
-
-## 14. Team
-
-**Srbisnes** (also “elcryptoboy”), omnichain blockchain architect and AI agent-swarm builder, Buenos Aires.
-
-## 15. Contact
-
-TODO(owner): contact details.
+**Proposed by ElCryptoBoy.**
