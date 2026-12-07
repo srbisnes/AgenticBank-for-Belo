@@ -12,6 +12,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Event ingestion is disabled until the private store and signing secret are configured." }, { status: 503 });
   }
 
+  if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    return NextResponse.json({ error: "Content-Type must be application/json." }, { status: 415 });
+  }
   const raw = await request.text();
   if (raw.length > 20000) return NextResponse.json({ error: "Payload too large." }, { status: 413 });
   const signature = request.headers.get("x-trustops-signature") || "";
