@@ -16,6 +16,10 @@ describe("Hedera evidence payload", () => {
     expect(() => buildEvidenceMessage({ algorithm: "SHA-256", hash: "not-a-hash", schemaVersion: "v1" })).toThrow();
   });
 
+  it("rejects unsafe schema identifiers that could carry arbitrary data", () => {
+    expect(() => buildEvidenceMessage({ algorithm: "SHA-256", hash, schemaVersion: "user@example.com" })).toThrow();
+  });
+
   it("keeps HCS messages below the 1024-byte network limit", () => {
     expect(new TextEncoder().encode(buildEvidenceMessage({ algorithm: "SHA-256", hash, schemaVersion: "trustops.event.v1" })).length).toBeLessThan(1024);
   });
