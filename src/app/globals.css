@@ -245,3 +245,9 @@ button { cursor: pointer; }
 .exception-severity.medium { color:var(--amber); background:rgba(244,189,104,.1); }
 .exception-severity.low { color:var(--blue); background:rgba(108,185,255,.1); }
 .review-tag { color:var(--amber); font-size:7px; letter-spacing:.1em; border:1px solid rgba(244,189,104,.2); padding:4px 6px; border-radius:4px; }
+
+.anchor-controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; }
+.anchor-controls .button-primary:disabled { opacity:.35; cursor:not-allowed; }
+.anchor-error { color:#ff9c9c; font-size:9px; margin:10px 0 0; }
+.anchor-success { display:flex; flex-direction:column; gap:5px; border:1px solid rgba(99,230,190,.2); background:rgba(99,230,190,.05); border-radius:8px; padding:12px; margin-top:12px; }
+.anchor-success strong { color:var(--mint); font-size:10px; }.anchor-success small { color:var(--muted); font-size:8px; overflow-wrap:anywhere; }.anchor-success a { color:var(--blue); font-size:9px; }
