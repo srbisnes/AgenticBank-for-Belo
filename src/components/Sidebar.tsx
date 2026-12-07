@@ -3,51 +3,48 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
-  { href: "/", label: "Dashboard", icon: "◈" },
-  { href: "/copilot", label: "Copilot", icon: "✦" },
-  { href: "/goals", label: "Metas", icon: "◎" },
-  { href: "/agents", label: "Agentes", icon: "⬡" },
-  { href: "/audit", label: "Auditoría", icon: "☰" },
-  { href: "/pitch", label: "Pitch", icon: "◆" },
+const groups = [
+  { title: "WORKSPACE", links: [
+    { href: "/", label: "Overview", icon: "◫" },
+    { href: "/copilot", label: "AI Copilot", icon: "✳" },
+    { href: "/agents", label: "Agent Network", icon: "⬡", badge: "5" },
+  ]},
+  { title: "INTELLIGENCE", links: [
+    { href: "/goals", label: "Objectives", icon: "◎" },
+    { href: "/audit", label: "Evidence Ledger", icon: "⌁" },
+  ]},
+  { title: "RESOURCES", links: [
+    { href: "/pitch", label: "Business case", icon: "↗" },
+  ]},
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
-
   return (
-    <aside className="flex w-56 shrink-0 flex-col border-r border-[var(--border)] bg-[var(--card)] px-3 py-5">
-      <div className="mb-8 px-2">
-        <p className="text-xs uppercase tracking-widest text-[var(--muted)]">
-          Prototipo
-        </p>
-        <h1 className="font-[family-name:var(--font-sora)] text-lg font-semibold text-[var(--fg)]">
-          AgenticBank
-        </h1>
-        <p className="text-xs text-[var(--primary)]">for Belo · simulado</p>
-      </div>
-      <nav className="flex flex-1 flex-col gap-1">
-        {links.map((l) => {
-          const active = pathname === l.href;
-          return (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition ${
-                active
-                  ? "bg-[var(--primary)]/15 text-[var(--primary)]"
-                  : "text-[var(--muted)] hover:bg-white/5 hover:text-[var(--fg)]"
-              }`}
-            >
-              <span className="w-4 text-center opacity-80">{l.icon}</span>
-              {l.label}
-            </Link>
-          );
-        })}
+    <aside className="sidebar">
+      <Link href="/" className="brand-lockup">
+        <span className="brand-mark"><span /></span>
+        <span className="brand-name">BELO<span>TRUSTOPS</span></span>
+      </Link>
+      <div className="workspace-select"><span className="workspace-icon">B</span><span><small>WORKSPACE</small><strong>Trust Operations</strong></span><span className="workspace-chevron">⌄</span></div>
+      <nav className="side-nav">
+        {groups.map((group) => (
+          <div className="nav-group" key={group.title}>
+            <p>{group.title}</p>
+            {group.links.map((link) => {
+              const active = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+              return <Link key={link.href} href={link.href} className={"nav-link " + (active ? "active" : "")}>
+                <span className="nav-icon">{link.icon}</span><span>{link.label}</span>{link.badge && <small>{link.badge}</small>}
+              </Link>;
+            })}
+          </div>
+        ))}
       </nav>
-      <p className="mt-4 px-2 text-[10px] leading-relaxed text-[var(--muted)]">
-        No es producto oficial de Belo. No mueve dinero real. APIs simuladas.
-      </p>
+      <div className="sidebar-bottom">
+        <div className="network-card"><span className="network-glow" /><div><strong>TrustOps Network</strong><small>5 specialist agents ready</small></div><span className="network-live" /></div>
+        <div className="sidebar-disclaimer">Independent prototype. Belo APIs are not connected. No real financial operations.</div>
+        <div className="sidebar-user"><span className="sidebar-avatar">EC</span><span><strong>ElCryptoBoy</strong><small>Builder workspace</small></span><span className="sidebar-menu">•••</span></div>
+      </div>
     </aside>
   );
 }
