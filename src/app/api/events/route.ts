@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export const runtime = "nodejs";
 
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid event schema." }, { status: 422 });
     }
 
-    const hash = createHmac("sha256", "trustops-event-fingerprint-v1").update(raw).digest("hex");
+    const hash = createHash("sha256").update(raw).digest("hex");
     const record = {
       event_id: body.eventId,
       source: body.source,
