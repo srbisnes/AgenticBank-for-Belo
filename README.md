@@ -4,11 +4,11 @@
 Propuesta independiente para Belo. No es producto oficial ni implica alianza. No custodia ni mueve fondos reales.
 
 ## Plataforma
-- Dashboard interactivo con métricas y gráficos sintéticos.
+- Dashboard interactivo y consola de conciliación multirriel con cola de excepciones sintéticas.
 - 5 agentes especialistas: operaciones, evidencia/Hedera, riesgo, FALCON y arquitectura.
 - Google OAuth con PKCE, validación de identidad y sesión segura.
 - IA generativa vía Groq; fallback local si no hay API key.
-- Evidence Ledger: SHA-256 y verificación local. Sin PII on-chain.
+- Event ingestion HMAC preparada para Supabase; Evidence Ledger SHA-256 local. Sin PII on-chain.
 - API de agentes con límites de entrada y rate limiting básico.
 
 ## Arquitectura
