@@ -42,7 +42,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (!allowRequest(ip)) {
     return NextResponse.json({ error: "Límite alcanzado. Esperá un minuto y volvé a intentar." }, { status: 429 });
   }
@@ -115,10 +115,10 @@ export async function POST(request: NextRequest) {
           parts: [{ text: item.content }],
         }));
         const response = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(geminiKey),
+          "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: buildAgentSystemPrompt(agent.id) }] },
               contents,
