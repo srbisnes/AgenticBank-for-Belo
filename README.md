@@ -19,6 +19,9 @@ Belo y Hedera aún no están conectados. Usar datos sintéticos hasta obtener pe
 ## Estado
 MVP de interfaz, agentes y evidencia local implementado. Google OAuth y el proveedor generativo requieren credenciales. No se ejecutan pagos.
 
+## Presentación
+[Pitch deck interactivo](docs/investors/index.html) · [Brief ejecutivo](docs/investors/INVESTOR_BRIEF.md)
+
 ## Inicio
 Ver [Setup](docs/SETUP.md), [Quantum Lab](docs/QUANTUM_LAB.md), [Arquitectura](docs/TRUSTOPS_ARCHITECTURE.md), [Seguridad](docs/SECURITY_THREAT_MODEL.md) y [Roadmap](docs/TRUSTOPS_ROADMAP.md).
 
