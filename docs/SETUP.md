@@ -1,7 +1,7 @@
 # Setup & activation — BELO TRUSTOPS
 
 ## Local development
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 24.x and npm.
 
 ```bash
 git clone https://github.com/srbisnes/AgenticBank-for-Belo.git
@@ -44,6 +44,7 @@ Without a provider key, five specialists use the built-in domain knowledge engin
 A dedicated Supabase project is required for durable event ingestion. Do not reuse an unrelated or paused project without an explicit decision. Apply [supabase/schema.sql](../supabase/schema.sql) in the Supabase SQL Editor. Enable the Data API for the `public` schema and ensure only the server-side `service_role` can access these tables; the schema revokes `anon` and `authenticated` privileges and enables RLS.
 
 Set these server-side Vercel variables after provisioning the database:
+- `TRUSTOPS_ADMIN_EMAILS` (comma-separated allowlist of verified Google account emails)
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY` (or the Supabase secret key; never expose it as `NEXT_PUBLIC_*`)
 - `EVENT_INGESTION_SECRET` (high-entropy signing secret)
