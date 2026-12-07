@@ -71,7 +71,7 @@ export function getLocalAgentAnswer(agentId: string, question: string) {
     ],
     risk: [
       [/fraude|anomalia|riesgo|falso positivo/, "Empezá con reglas deterministas y una línea base estadística. Cada alerta debe incluir evento de origen, regla activada, severidad, confianza y explicación. Medí precisión, recall y falsos positivos sobre un dataset etiquetado. La IA prioriza; una persona decide las acciones de alto impacto."],
-      [/bloque|fondos|pago|transferencia/, "El alcance de TrustOps no autoriza ni bloquea pagos. El agente puede detectar señales y abrir una excepción, pero no mover fondos, congelar cuentas ni sustituir controles de cumplimiento. Las decisiones sensibles requieren aprobación humana."],
+      [/bloque|fondos|pago|transferencia/, "El alcance de TrustOps no autoriza ni bloquea pagos. El agente puede detectar señales y abrir una excepción, pero no mueve fondos, no congela cuentas ni sustituye controles de cumplimiento. Las decisiones sensibles requieren aprobación humana."],
     ],
     quantum: [
       [/falcon|fn-dsa|poscuant|post.quantum|fips 206/, "FALCON se normaliza en el proceso NIST como FN-DSA (FIPS 206). El laboratorio debe comparar tamaño de firma, latencia, memoria, interoperabilidad, ciclo de vida de claves y rotación. Mantener crypto-agility. No usarlo como firma productiva hasta confirmar publicación normativa final, bibliotecas validadas y auditoría independiente."],
