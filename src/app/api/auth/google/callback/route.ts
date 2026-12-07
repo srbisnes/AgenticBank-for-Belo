@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { OAuth2Client } from "google-auth-library";
+import { createRemoteJWKSet, jwtVerify } from "jose";
 import { createSessionToken, isGoogleAuthConfigured, SESSION_COOKIE, sessionTtlSeconds } from "@/lib/session";
 
 export const runtime = "nodejs";
+const googleJwks = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
 
 function clearOAuthCookies(response: NextResponse) {
   for (const name of ["belo_oauth_state", "belo_oauth_nonce", "belo_oauth_verifier"]) {
@@ -52,21 +53,23 @@ export async function GET(request: NextRequest) {
     const tokens = await tokenResponse.json() as { id_token?: string };
     if (!tokens.id_token) return fail("missing_id_token");
 
-    const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
-    const ticket = await client.verifyIdToken({
-      idToken: tokens.id_token,
+    const { payload } = await jwtVerify(tokens.id_token, googleJwks, {
+      algorithms: ["RS256"],
+      issuer: ["https://accounts.google.com", "accounts.google.com"],
       audience: process.env.GOOGLE_CLIENT_ID,
     });
-    const payload = ticket.getPayload();
-    if (!payload?.sub || !payload.email || payload.email_verified !== true || payload.nonce !== nonce) {
-      return fail("google_identity_not_verified");
-    }
+    if (
+      typeof payload.sub !== "string" ||
+      typeof payload.email !== "string" ||
+      payload.email_verified !== true ||
+      payload.nonce !== nonce
+    ) return fail("google_identity_not_verified");
 
     const token = await createSessionToken({
       sub: payload.sub,
       email: payload.email,
-      name: payload.name || payload.email,
-      picture: payload.picture,
+      name: typeof payload.name === "string" ? payload.name : payload.email,
+      picture: typeof payload.picture === "string" ? payload.picture : undefined,
     });
     const response = NextResponse.redirect(new URL("/", origin));
     response.cookies.set(SESSION_COOKIE, token, {
