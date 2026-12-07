@@ -34,3 +34,12 @@ Laboratorio separado para medir tamaño de firma, latencia, memoria, interoperab
 
 ## Decisiones
 HCS aporta orden/consenso y timestamp verificable; no es base de datos ni almacén de documentos. PostgreSQL conserva el registro operacional privado. La cadena almacena únicamente pruebas mínimas.
+
+## Implementación disponible en el repositorio
+- `/api/agents`: cinco perfiles especialistas; Groq o Gemini si hay credenciales, base de conocimiento local como fallback.
+- `/api/operations`: fixtures sintéticos o lectura server-side desde Supabase cuando está configurado.
+- `/api/events`: ingesta HMAC SHA-256 con validación de esquema e idempotencia por `event_id`; requiere event store y secreto.
+- `/api/evidence/demo`: fingerprint SHA-256 y verificación local; no ancla en Hedera.
+- `supabase/schema.sql`: tablas privadas, RLS habilitado y privilegios restringidos al rol de servicio.
+
+La ingesta persistente requiere un proyecto Supabase dedicado y credenciales server-side. La API no acepta eventos si el almacenamiento y la clave de firma no están configurados.
