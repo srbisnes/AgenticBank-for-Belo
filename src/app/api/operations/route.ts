@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { demoEvents } from "@/lib/operations-fixtures";
 import { reconcileEvents } from "@/lib/reconciliation";
+import { isGoogleAuthConfigured, readSession, SESSION_COOKIE } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +48,18 @@ async function loadEvents() {
   };
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const hasStore = Boolean(process.env.SUPABASE_URL && (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY));
+  if (hasStore) {
+    if (!isGoogleAuthConfigured()) return NextResponse.json({ error: "Private event store requires Google OAuth." }, { status: 503 });
+    const cookie = request.headers.get("cookie") || "";
+    const token = cookie.split(";").map((part) => part.trim()).find((part) => part.startsWith("belo_trustops_session="))?.split("=").slice(1).join("=");
+    const user = await readSession(token ? decodeURIComponent(token) : undefined);
+    if (!user) return NextResponse.json({ error: "Google sign-in required." }, { status: 401 });
+    const admins = (process.env.TRUSTOPS_ADMIN_EMAILS || "").split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
+    if (!admins.length) return NextResponse.json({ error: "Configure TRUSTOPS_ADMIN_EMAILS before exposing private operational data." }, { status: 503 });
+    if (!admins.includes(user.email.toLowerCase())) return NextResponse.json({ error: "Not authorized to view private operational data." }, { status: 403 });
+  }
   try {
     const { events, mode } = await loadEvents();
     const reconciliation = reconcileEvents(events);
