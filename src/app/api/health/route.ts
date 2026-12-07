@@ -9,10 +9,10 @@ export async function GET() {
     agents: agentProfiles.length,
     googleAuthConfigured: isGoogleAuthConfigured(),
     aiProviderConfigured: Boolean(process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY),
-    hederaConfigured: Boolean(process.env.HEDERA_ACCOUNT_ID && process.env.HEDERA_PRIVATE_KEY && process.env.HEDERA_TOPIC_ID && process.env.HEDERA_NETWORK === "testnet"),
+    hederaConfigured: Boolean(process.env.HEDERA_ACCOUNT_ID && process.env.HEDERA_PRIVATE_KEY && process.env.HEDERA_TOPIC_ID && process.env.HEDERA_NETWORK === "testnet" && Boolean(process.env.TRUSTOPS_ADMIN_EMAILS?.trim())),
     integrations: {
       belo: "not-connected",
-      hedera: process.env.HEDERA_NETWORK === "testnet" && process.env.HEDERA_TOPIC_ID ? "testnet-configured" : "not-connected",
+      hedera: process.env.HEDERA_NETWORK === "testnet" && process.env.HEDERA_TOPIC_ID && process.env.TRUSTOPS_ADMIN_EMAILS?.trim() ? "testnet-configured" : "not-connected",
       fnDsaLab: "research-only",
     },
     timestamp: new Date().toISOString(),
