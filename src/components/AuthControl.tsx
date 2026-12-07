@@ -10,7 +10,16 @@ export function AuthControl() {
     try { const response=await fetch("/api/auth/session",{cache:"no-store"}); setState(await response.json()); }
     catch { setState({authenticated:false,authConfigured:false,demoMode:true,user:null}); }
   }
-  useEffect(()=>{ void refresh(); },[]);
+  useEffect(() => {
+    let mounted = true;
+    fetch("/api/auth/session", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => { if (mounted) setState(data); })
+      .catch(() => {
+        if (mounted) setState({ authenticated: false, authConfigured: false, demoMode: true, user: null });
+      });
+    return () => { mounted = false; };
+  }, []);
   async function logout() {
     setBusy(true);
     try { await fetch("/api/auth/logout",{method:"POST"}); await refresh(); }
