@@ -14,6 +14,8 @@ jobs:
           node-version: "20"
       - name: Install dependencies
         run: npm install
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high
       - name: Lint
         run: npm run lint
       - name: Unit tests
