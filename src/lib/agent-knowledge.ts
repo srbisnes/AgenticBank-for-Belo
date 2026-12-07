@@ -82,7 +82,7 @@ export function getLocalAgentAnswer(agentId: string, question: string) {
       [/arquitect|modulo|producto|trustops/, "La arquitectura separa cinco capas: adapters de fuentes autorizadas, event store privado, motor de conciliación/riesgo, servicio de evidencia y dashboard/verificador. Agentes IA asisten a los operadores; no ejecutan acciones financieras. " + common],
     ],
   };
-  const found = answers[agentId].find(([pattern]) => pattern.test(q));
+  const found = answers[getAgentProfile(agentId).id].find(([pattern]) => pattern.test(q));
   if (found) return found[1];
   return "Puedo ayudarte dentro del alcance de BELO TRUSTOPS. Contame qué querés resolver con más detalle. " + common + " Si la consulta requiere información externa o una API privada no conectada, te lo voy a indicar en lugar de inventar datos.";
 }
