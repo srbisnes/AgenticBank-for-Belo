@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { agentProfiles, type AgentId } from "@/lib/agent-knowledge";
 
 type Message = { role: "user" | "assistant"; content: string; mode?: string };
@@ -17,6 +17,18 @@ export function AgentWorkspace({ initialAgent = "orchestrator" }: { initialAgent
   const [threads, setThreads] = useState<Record<string, Message[]>>({});
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [provider, setProvider] = useState<"loading" | "groq" | "gemini" | "local">("loading");
+  useEffect(() => {
+    let mounted = true;
+    fetch("/api/agents", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => {
+        if (!mounted) return;
+        setProvider(data.provider === "groq" || data.provider === "gemini" ? data.provider : "local");
+      })
+      .catch(() => { if (mounted) setProvider("local"); });
+    return () => { mounted = false; };
+  }, []);
   const current = useMemo(() => agentProfiles.find((agent) => agent.id === active)!, [active]);
   const messages = threads[active] || [
     { role: "assistant" as const, content: "Hola. Soy " + current.name + ". " + current.description + " ¿Qué querés analizar?" },
@@ -72,7 +84,7 @@ export function AgentWorkspace({ initialAgent = "orchestrator" }: { initialAgent
         <header className="agent-chat-head">
           <div className={"agent-orb large tone-" + current.color}>{current.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div>
           <div><strong>{current.name}</strong><p>{current.description}</p></div>
-          <span className="ai-mode-pill">AI NETWORK</span>
+          <span className="ai-mode-pill">{provider === "loading" ? "CONNECTING" : provider === "local" ? "LOCAL KNOWLEDGE" : "GENERATIVE AI · " + provider.toUpperCase()}</span>
         </header>
         <div className="agent-messages" aria-live="polite">
           {messages.map((message, index) => (
