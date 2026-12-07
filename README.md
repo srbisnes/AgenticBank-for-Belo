@@ -7,7 +7,7 @@ Propuesta independiente para Belo. No es producto oficial ni implica alianza. No
 - Dashboard interactivo y consola de conciliación multirriel con cola de excepciones sintéticas.
 - 5 agentes especialistas: operaciones, evidencia/Hedera, riesgo, FALCON y arquitectura.
 - Google OAuth con PKCE, validación de identidad y sesión segura.
-- IA generativa vía Groq; fallback local si no hay API key.
+- IA generativa vía Groq o Gemini; fallback local si no hay API key.
 - Event ingestion HMAC preparada para Supabase; Evidence Ledger SHA-256 local. Sin PII on-chain.
 - API de agentes con límites de entrada y rate limiting básico.
 
@@ -20,6 +20,6 @@ Belo y Hedera aún no están conectados. Usar datos sintéticos hasta obtener pe
 MVP de interfaz, agentes y evidencia local implementado. Google OAuth y Groq requieren credenciales. No se ejecutan pagos.
 
 ## Inicio
-Ver [Setup](docs/SETUP.md), [Arquitectura](docs/TRUSTOPS_ARCHITECTURE.md), [Seguridad](docs/SECURITY_THREAT_MODEL.md) y [Roadmap](docs/TRUSTOPS_ROADMAP.md).
+Ver [Setup](docs/SETUP.md), [Quantum Lab](docs/QUANTUM_LAB.md), [Arquitectura](docs/TRUSTOPS_ARCHITECTURE.md), [Seguridad](docs/SECURITY_THREAT_MODEL.md) y [Roadmap](docs/TRUSTOPS_ROADMAP.md).
 
 **Propuesto por ElCryptoBoy.**
